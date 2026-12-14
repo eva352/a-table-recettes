@@ -1,0 +1,8 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Catégories — À Table !{% endblock %}
+
+{% block content %}
+<section class="hero"><h1>Catégories</h1>{% if is_granted('ROLE_USER') %}<a class="button" href="{{ path('app_category_new') }}">Ajouter une catégorie</a>{% endif %}</section>
+<section class="recipes">{% for category in categories %}<article class="card"><h2>{{ category.name }}</h2><a class="button" href="{{ path('app_category_show', {id: category.id}) }}">Voir le détail</a> {% if is_granted('ROLE_USER') %}<a class="button button-secondary" href="{{ path('app_category_edit', {id: category.id}) }}">Modifier</a>{% endif %}</article>{% else %}<p>Aucune catégorie disponible.</p>{% endfor %}</section>
+{% endblock %}

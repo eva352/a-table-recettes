@@ -1,0 +1,33 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}{{ recipe.title }} — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ path('app_recipe_index') }}">← Retour à la liste</a></p>
+<section class="hero">
+    {{ include('shared/_photo.html.twig', {image_url: recipe.imageUrl, photo_label: recipe.title}) }}
+    <span class="tag">{{ recipe.category.name }}</span>
+    <h1>{{ recipe.title }}</h1>
+    {{ include('recipe/_times.html.twig') }}
+    <p>Une recette proposée par {{ recipe.author.email }}</p>
+</section>
+<div class="detail-grid">
+    <section class="card"><h2>Ingrédients</h2><ul class="ingredient-list">
+        {% for item in recipe.recipeIngredients %}
+            <li>
+                <span class="ingredient-description"><strong>{{ include('recipe_ingredient/_quantity.html.twig', {item: item}) }}</strong> — {{ item.ingredient.name }}</span>
+                {% if is_granted('ROLE_USER') %}
+                    <div class="ingredient-actions">
+                        <a class="button button-secondary" href="{{ path('app_recipe_ingredient_edit', {id: item.id}) }}" aria-label="Modifier {{ item.ingredient.name }} dans cette recette">Modifier</a>
+                        {{ include('recipe_ingredient/_delete_form.html.twig', {recipe_ingredient: item, inline: true}) }}
+                    </div>
+                {% endif %}
+            </li>
+        {% else %}<li>Aucun ingrédient n’a encore été ajouté.</li>{% endfor %}
+    </ul>
+    {% if is_granted('ROLE_USER') %}<a class="button" href="{{ path('app_recipe_ingredient_new', {recipe: recipe.id}) }}">Ajouter un ingrédient à cette recette</a>{% endif %}
+    </section>
+    <section class="card"><h2>Préparation</h2><p>{{ recipe.instructions|nl2br }}</p></section>
+</div>
+{% if is_granted('ROLE_USER') %}<p><a class="button" href="{{ path('app_recipe_edit', {id: recipe.id}) }}">Modifier la recette</a></p>{{ include('recipe/_delete_form.html.twig') }}{% endif %}
+{% endblock %}

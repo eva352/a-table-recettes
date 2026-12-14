@@ -1,0 +1,11 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Ajouter une recette — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ path('app_recipe_index') }}">← Retour à la liste</a></p>
+<section class="card form-card">
+    <h1>Ajouter une recette</h1>
+    {{ include('recipe/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+</section>
+{% endblock %}

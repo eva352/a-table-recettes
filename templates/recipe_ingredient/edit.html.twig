@@ -1,0 +1,13 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Modifier l’ingrédient de la recette — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ path('app_recipe_show', {id: recipe_ingredient.recipe.id}) }}">← Retour à la recette</a></p>
+<section class="card form-card">
+    <h1>Modifier l’ingrédient de la recette</h1>
+    <p>Recette : <strong>{{ recipe_ingredient.recipe.title }}</strong></p>
+    {{ include('recipe_ingredient/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+</section>
+{{ include('recipe_ingredient/_delete_form.html.twig') }}
+{% endblock %}

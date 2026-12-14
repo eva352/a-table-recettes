@@ -1,0 +1,3 @@
+{%- set amount = item.quantity|number_format(2, ',', ' ') -%}
+{{- amount ends with ',00' ? amount|slice(0, -3) : amount -}}
+{%- if item.unit %} {{ item.unit }}{% endif -%}

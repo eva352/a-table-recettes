@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}À Table !{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/photos.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8f1;
+            color: #33251d;
+        }
+
+        header {
+            background: #8d3d2d;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo, nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            background: #f4d5b5;
+            border-radius: 18px;
+            padding: 48px;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            margin-top: 0;
+            font-size: 2.6rem;
+        }
+
+        .recipes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(70, 40, 20, 0.12);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f4d5b5;
+            color: #6b2a1e;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 14px;
+            background: #8d3d2d;
+            color: white;
+            padding: 10px 14px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eadfd5;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="{{ path('app_home') }}">À Table !</a>
+
+        <nav>
+            <a href="{{ path('app_recipe_index') }}">Recettes</a>
+            <a href="{{ path('app_category_index') }}">Catégories</a>
+            <a href="{{ path('app_ingredient_index') }}">Ingrédients</a>
+
+            {% if app.user %}
+                <span>Bonjour {{ app.user.email }}</span>
+                <a href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <a href="{{ path('app_login') }}">Connexion</a>
+                <a href="{{ path('app_register') }}">Inscription</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

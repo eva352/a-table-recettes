@@ -1,0 +1,6 @@
+{% if is_granted('ROLE_USER') %}
+<form class="delete-form{{ inline|default(false) ? ' delete-form-inline' : '' }}" method="post" action="{{ path('app_recipe_ingredient_delete', {id: recipe_ingredient.id}) }}" onsubmit="return confirm('Retirer cet ingrédient de la recette ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ recipe_ingredient.id) }}">
+    <button class="button button-danger" aria-label="Supprimer {{ recipe_ingredient.ingredient.name }} de cette recette">Supprimer</button>
+</form>
+{% endif %}

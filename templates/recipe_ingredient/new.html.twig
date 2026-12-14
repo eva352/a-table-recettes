@@ -1,0 +1,12 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Ajouter un ingrédient à une recette — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ recipe_ingredient.recipe ? path('app_recipe_show', {id: recipe_ingredient.recipe.id}) : path('app_recipe_index') }}">← Retour aux recettes</a></p>
+<section class="card form-card">
+    <h1>Ajouter un ingrédient à une recette</h1>
+    {% if recipe_ingredient.recipe %}<p>Recette : <strong>{{ recipe_ingredient.recipe.title }}</strong></p>{% endif %}
+    {{ include('recipe_ingredient/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+</section>
+{% endblock %}

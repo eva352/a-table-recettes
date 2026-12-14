@@ -1,0 +1,20 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}{{ ingredient.name }} — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ path('app_ingredient_index') }}">← Retour à la liste</a></p>
+<section class="hero">
+    {{ include('shared/_photo.html.twig', {image_url: ingredient.imageUrl, photo_label: ingredient.name, ingredient_photo: true}) }}
+    <h1>{{ ingredient.name }}</h1>
+</section>
+<section class="card">
+    <h2>Dans quelles recettes ?</h2>
+    <ul>
+        {% for item in ingredient.recipeIngredients %}
+            <li><a href="{{ path('app_recipe_show', {id: item.recipe.id}) }}">{{ item.recipe.title }}</a> : {{ include('recipe_ingredient/_quantity.html.twig', {item: item}) }}</li>
+        {% else %}<li>Cet ingrédient n’est utilisé dans aucune recette.</li>{% endfor %}
+    </ul>
+</section>
+{% if is_granted('ROLE_USER') %}<p><a class="button" href="{{ path('app_ingredient_edit', {id: ingredient.id}) }}">Modifier l’ingrédient</a></p>{{ include('ingredient/_delete_form.html.twig') }}{% endif %}
+{% endblock %}

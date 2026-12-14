@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À Table ! — Recettes maison{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <h1>Des recettes simples à partager</h1>
+        <p>Découvre des plats maison, leurs ingrédients et les étapes pour les réussir.</p>
+        <a class="button" href="{{ path('app_recipe_index') }}">Voir toutes les recettes</a>
+    </section>
+
+    <h2>Nos recettes du moment</h2>
+
+    <section class="recipes">
+        {% for recipe in recipes %}
+            <article class="card">
+                {{ include('shared/_photo.html.twig', {image_url: recipe.imageUrl, photo_label: recipe.title}) }}
+                <span class="tag">{{ recipe.category.name }}</span>
+                <h2>{{ recipe.title }}</h2>
+                {{ include('recipe/_times.html.twig') }}
+                <a class="button" href="{{ path('app_recipe_show', {id: recipe.id}) }}">Voir la recette</a>
+            </article>
+        {% else %}
+            <p>Aucune recette n’est encore disponible.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

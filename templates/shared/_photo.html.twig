@@ -1,0 +1,10 @@
+<figure class="food-photo{{ ingredient_photo|default(false) ? ' food-photo-ingredient' : '' }}">
+    {% if image_url %}
+        <img src="{{ image_url }}" alt="{{ photo_label }}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="400">
+    {% else %}
+        <div class="food-photo-placeholder" role="img" aria-label="Photo à venir : {{ photo_label }}">
+            <span aria-hidden="true">✦</span>
+            <span>Photo à venir</span>
+        </div>
+    {% endif %}
+</figure>

@@ -1,0 +1,8 @@
+.food-photo { margin: 0 0 20px; border-radius: 12px; overflow: hidden; background: #f4d5b5; }
+.food-photo img, .food-photo-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.food-photo-ingredient img { object-fit: contain; background: #fffdf9; }
+.food-photo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #783325; background: linear-gradient(135deg, #f9e8d5, #edc5a3); }
+.food-photo-placeholder span:first-child { font-size: 3rem; }
+.hero .food-photo { max-width: 720px; }
+.recipe-times { display: flex; flex-wrap: wrap; gap: 8px 16px; line-height: 1.6; }
+@media (max-width: 650px) { header { flex-direction: column; align-items: flex-start; } }

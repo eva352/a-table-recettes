@@ -1,0 +1,11 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Ajouter un ingrédient — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ path('app_ingredient_index') }}">← Retour à la liste</a></p>
+<section class="card form-card">
+    <h1>Ajouter un ingrédient</h1>
+    {{ include('ingredient/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+</section>
+{% endblock %}

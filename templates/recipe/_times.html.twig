@@ -1,0 +1,8 @@
+<p class="recipe-times">
+    <span>Préparation : {{ recipe.preptime }} min</span>
+    {% if recipe.cookingTime is not null %}
+        <span>Cuisson : {{ recipe.cookingTime }} min</span>
+        <strong>Total : {{ recipe.preptime + recipe.cookingTime }} min</strong>
+    {% endif %}
+</p>
+<p>{{ recipe.servings }} portions</p>

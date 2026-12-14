@@ -1,0 +1,22 @@
+.crud { overflow-wrap: anywhere; }
+.crud a:not(.button) { color: #783325; }
+.crud .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.crud .button { border: 0; font: inherit; cursor: pointer; }
+.crud .button:hover { background: #6b2a1e; }
+.crud .button-secondary { background: #f4d5b5; color: #6b2a1e; }
+.crud .button-secondary:hover { background: #ebc29b; }
+.crud .button-danger { background: #a12525; }
+.crud a:focus-visible, .crud button:focus-visible, .crud input:focus-visible, .crud select:focus-visible, .crud textarea:focus-visible { outline: 3px solid #8d3d2d; outline-offset: 4px; }
+.crud .form-card { max-width: 720px; }
+.crud .form-card form > div > div { margin-bottom: 20px; }
+.crud label { display: block; font-weight: bold; margin-bottom: 8px; }
+.crud input:not([type=hidden]), .crud textarea, .crud select { width: 100%; padding: 12px; border: 1px solid #aa8b77; border-radius: 8px; font: inherit; background: #fffdf9; color: #33251d; }
+.crud textarea { min-height: 180px; resize: vertical; }
+.crud form ul { color: #a12525; }
+.crud .delete-form { margin-top: 20px; }
+.crud .detail-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+.crud li { margin-bottom: 12px; line-height: 1.6; }
+.crud .ingredient-list { padding-left: 20px; }
+.crud .ingredient-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.crud .ingredient-actions .button, .crud .ingredient-actions .delete-form { margin-top: 0; }
+@media (max-width: 650px) { .crud .detail-grid { grid-template-columns: 1fr; } .crud .hero { padding: 24px; } }

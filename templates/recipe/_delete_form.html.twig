@@ -1,0 +1,6 @@
+{% if is_granted('ROLE_USER') %}
+<form class="delete-form" method="post" action="{{ path('app_recipe_delete', {id: recipe.id}) }}" onsubmit="return confirm('Confirmer la suppression ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ recipe.id) }}">
+    <button class="button button-danger">Supprimer</button>
+</form>
+{% endif %}

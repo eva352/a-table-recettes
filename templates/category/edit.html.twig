@@ -1,0 +1,12 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Modifier la catégorie — À Table !{% endblock %}
+
+{% block content %}
+<p><a href="{{ path('app_category_index') }}">← Retour à la liste</a></p>
+<section class="card form-card">
+    <h1>Modifier la catégorie</h1>
+    {{ include('category/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+</section>
+{{ include('category/_delete_form.html.twig') }}
+{% endblock %}

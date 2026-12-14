@@ -1,0 +1,19 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Recettes — À Table !{% endblock %}
+
+{% block content %}
+<section class="hero"><h1>Recettes</h1>{% if is_granted('ROLE_USER') %}<a class="button" href="{{ path('app_recipe_new') }}">Ajouter une recette</a>{% endif %}</section>
+<section class="recipes">
+    {% for recipe in recipes %}
+        <article class="card">
+            {{ include('shared/_photo.html.twig', {image_url: recipe.imageUrl, photo_label: recipe.title}) }}
+            <span class="tag">{{ recipe.category.name }}</span>
+            <h2>{{ recipe.title }}</h2>
+            {{ include('recipe/_times.html.twig') }}
+            <a class="button" href="{{ path('app_recipe_show', {id: recipe.id}) }}">Voir le détail</a>
+            {% if is_granted('ROLE_USER') %}<a class="button button-secondary" href="{{ path('app_recipe_edit', {id: recipe.id}) }}">Modifier</a>{% endif %}
+        </article>
+    {% else %}<p>Aucune recette disponible.</p>{% endfor %}
+</section>
+{% endblock %}

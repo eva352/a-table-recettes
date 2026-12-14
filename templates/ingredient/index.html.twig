@@ -1,0 +1,17 @@
+{% extends 'crud/layout.html.twig' %}
+
+{% block title %}Ingrédients — À Table !{% endblock %}
+
+{% block content %}
+<section class="hero"><h1>Ingrédients</h1>{% if is_granted('ROLE_USER') %}<a class="button" href="{{ path('app_ingredient_new') }}">Ajouter un ingrédient</a>{% endif %}</section>
+<section class="recipes">
+    {% for ingredient in ingredients %}
+        <article class="card">
+            {{ include('shared/_photo.html.twig', {image_url: ingredient.imageUrl, photo_label: ingredient.name, ingredient_photo: true}) }}
+            <h2>{{ ingredient.name }}</h2>
+            <a class="button" href="{{ path('app_ingredient_show', {id: ingredient.id}) }}">Voir le détail</a>
+            {% if is_granted('ROLE_USER') %}<a class="button button-secondary" href="{{ path('app_ingredient_edit', {id: ingredient.id}) }}">Modifier</a>{% endif %}
+        </article>
+    {% else %}<p>Aucun ingrédient disponible.</p>{% endfor %}
+</section>
+{% endblock %}
