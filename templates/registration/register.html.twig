@@ -8,7 +8,12 @@
     {{ form_errors(registrationForm) }}
 
     {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
+        <div class="registration-email">
+            {{ form_label(registrationForm.email) }}
+            {{ form_widget(registrationForm.email) }}
+            {{ form_errors(registrationForm.email) }}
+            {{ form_help(registrationForm.email) }}
+        </div>
         {{ form_row(registrationForm.plainPassword, {
             label: 'Password'
         }) }}

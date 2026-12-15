@@ -369,6 +369,45 @@ final class CrudTest extends WebTestCase
         self::assertNotNull($manager->find(Recipe::class, $this->recipeId));
     }
 
+    public function testRegistrationWithExistingEmailDisplaysErrorBelowEmailField(): void
+    {
+        $crawler = $this->client->request('GET', '/register');
+        self::assertResponseIsSuccessful();
+        $this->client->submit($crawler->selectButton('Register')->form([
+            'registration_form[email]' => 'cuisine@example.test',
+            'registration_form[plainPassword]' => 'Recettes123!',
+            'registration_form[agreeTerms]' => '1',
+        ]));
+
+        self::assertResponseIsUnprocessable();
+        self::assertRequestAttributeValueSame('_route', 'app_register');
+        self::assertSelectorExists('form[method="post"]');
+        self::assertSelectorTextSame('.registration-email input + ul > li', 'Cette adresse e-mail est déjà utilisée.');
+        self::assertInputValueSame('registration_form[email]', 'cuisine@example.test');
+        $manager = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertSame(2, $manager->getRepository(User::class)->count([]));
+        $user = $manager->find(User::class, $this->userId);
+        self::assertSame('cuisine@example.test', $user->getEmail());
+        self::assertSame('unused', $user->getPassword());
+    }
+
+    public function testRegistrationWithNewEmailStillCreatesAccount(): void
+    {
+        $crawler = $this->client->request('GET', '/register');
+        $this->client->submit($crawler->selectButton('Register')->form([
+            'registration_form[email]' => 'nouveau@example.test',
+            'registration_form[plainPassword]' => 'Recettes123!',
+            'registration_form[agreeTerms]' => '1',
+        ]));
+
+        self::assertResponseRedirects('/recipe');
+        $manager = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertSame(3, $manager->getRepository(User::class)->count([]));
+        $user = $manager->getRepository(User::class)->findOneBy(['email' => 'nouveau@example.test']);
+        self::assertNotNull($user);
+        self::assertTrue(password_verify('Recettes123!', $user->getPassword()));
+    }
+
     private function login(): void
     {
         $this->client->loginUser(static::getContainer()->get(EntityManagerInterface::class)->find(User::class, $this->userId));
