@@ -103,6 +103,57 @@ symfony serve
 
 Ouvrir l’adresse affichée par Symfony CLI. L’accueil se trouve à `/`, l’inscription à `/register` et la connexion à `/login`.
 
+## Lancer avec Docker
+
+Cette configuration de développement utilise PHP 8.4, Apache, Composer et MySQL 8.4 dans deux conteneurs séparés. Docker Desktop doit être démarré. Aucun PHP, Composer ou serveur MAMP local n’est nécessaire pour ce mode.
+
+Depuis la racine du projet :
+
+```bash
+docker compose config --quiet
+docker compose build app
+docker compose up -d --wait
+```
+
+L’application est accessible sur **http://localhost:8082**. La base Docker s’appelle **`a_table_docker`** et utilise le compte non-root **`atable`**, avec le mot de passe local **`atable_docker_dev`**. Elle est joignable depuis l’hôte sur `127.0.0.1:3307` ; Symfony utilise exclusivement **`database:3306`** dans le réseau Compose.
+
+La variable `DATABASE_URL` est définie dans `compose.yaml`. `.env.local` est exclu de l’image et aucun dossier de l’hôte n’est monté : ce mode ne cible pas la base MAMP `symfony_movies`. Les identifiants présents dans Compose sont réservés au développement local.
+
+À la première installation, initialiser uniquement la base Docker :
+
+```bash
+docker compose exec --user www-data app php bin/console dbal:run-sql "SELECT DATABASE() AS base, CURRENT_USER() AS utilisateur"
+docker compose exec --user www-data app php bin/console doctrine:migrations:migrate --no-interaction
+docker compose exec --user www-data app php bin/console doctrine:fixtures:load --no-interaction
+```
+
+La première commande doit afficher `a_table_docker` et le compte `atable`. Le service MySQL crée cette base au premier démarrage. Aucun chargement de fixtures ni aucune migration ne sont exécutés automatiquement par le Dockerfile ou au démarrage.
+
+**Le chargement des fixtures vide la base Docker avant de recréer les données de démonstration : ne pas le répéter après avoir ajouté des recettes à conserver.** Le compte de démonstration est indiqué ci-dessous.
+
+Pour contrôler les services, les journaux et le schéma :
+
+```bash
+docker compose ps
+docker compose logs --tail=50 app database
+docker compose exec --user www-data app php bin/console doctrine:schema:validate
+```
+
+Pour exécuter les tests sur SQLite dans le conteneur, imposer explicitement l’environnement de test :
+
+```bash
+docker compose exec --user www-data -e APP_ENV=test -e DATABASE_URL="sqlite:///%kernel.project_dir%/var/crud_test.db" app php bin/phpunit --do-not-record-test-run-history
+```
+
+Pour arrêter et reprendre l’application en conservant les données :
+
+```bash
+docker compose stop
+docker compose start --wait
+```
+
+Les données MySQL sont conservées dans le volume `a-table-docker_mysql_data`. Ne pas supprimer ce volume. Après une modification du code, reconstruire l’image avec `docker compose build app`, puis recréer le service avec `docker compose up -d --wait` ; le volume MySQL est conservé.
+
 ## Compte de démonstration
 
 Le compte suivant est créé lors du chargement de [AppFixtures.php](src/DataFixtures/AppFixtures.php) :

@@ -1,7 +1,4 @@
 
-services:
-###> doctrine/doctrine-bundle ###
-  database:
-    ports:
-      - "5432"
-###< doctrine/doctrine-bundle ###
+# Les deux services et leurs ports sont définis dans compose.yaml.
+# Aucun montage du projet hôte : .env.local reste uniquement sur la machine.
+services: {}

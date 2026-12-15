@@ -1,25 +1,45 @@
 
+name: a-table-docker
+
 services:
-###> doctrine/doctrine-bundle ###
-  database:
-    image: postgres:${POSTGRES_VERSION:-16}-alpine
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8082:80"
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-app}
-      # You should definitely change the password in production
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
-      POSTGRES_USER: ${POSTGRES_USER:-app}
+      APP_ENV: dev
+      APP_DEBUG: "0"
+      APP_SECRET: a_table_docker_local_development_secret
+      DATABASE_URL: "mysql://atable:atable_docker_dev@database:3306/a_table_docker?serverVersion=8.4&charset=utf8mb4"
+    depends_on:
+      database:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/login') === false ? 1 : 0);"]
+      interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 60s
+      retries: 12
+      start_period: 30s
+
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: a_table_docker
+      MYSQL_USER: atable
+      MYSQL_PASSWORD: atable_docker_dev
+      MYSQL_ROOT_PASSWORD: a_table_docker_root_dev
+    ports:
+      - "127.0.0.1:3307:3306"
     volumes:
-      - database_data:/var/lib/postgresql/data:rw
-      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
-      # - ./docker/db/data:/var/lib/postgresql/data:rw
-###< doctrine/doctrine-bundle ###
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --host=127.0.0.1 --user=\"$$MYSQL_USER\" --password=\"$$MYSQL_PASSWORD\" --database=\"$$MYSQL_DATABASE\" --execute='SELECT 1' --silent --skip-column-names"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
 
 volumes:
-###> doctrine/doctrine-bundle ###
-  database_data:
-###< doctrine/doctrine-bundle ###
+  mysql_data:
